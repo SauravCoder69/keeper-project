@@ -3,7 +3,6 @@ import Header from './Header';
 import Footer from './Footer';
 import Note from './Note';
 import notes from './notes'; 
-import './App.css';
 import CreateArea from './CreateArea';
 
 
@@ -24,10 +23,11 @@ const App = () => {
     });
   }
   return (
-    <div>
+    <div className="min-h-screen bg-gray-100">
       <Header />
-      <CreateArea onAdd = {addNote} />
-      <div className="notes-container">
+      <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8">
+        <CreateArea onAdd = {addNote} />
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
         {notes.map((noteItem,index) => {
           return (
             <Note
@@ -39,7 +39,8 @@ const App = () => {
             />
           );
         })}
-      </div>
+        </div>
+      </main>
       <Footer />
     </div>
   )
